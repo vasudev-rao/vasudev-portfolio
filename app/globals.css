@@ -2631,3 +2631,101 @@ body, html { background: #FFFFFF; color: #292326; }
     backdrop-filter: none !important;
   }
 }
+
+/* FINAL MOBILE NAV FIX: expanded menu stays in document flow */
+@media (max-width: 1199.98px) {
+  header.site-nav {
+    position: sticky !important;
+    top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 0 6px !important;
+    z-index: 1030 !important;
+  }
+  header.site-nav > nav.navbar.container {
+    display: block !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 10px 12px !important;
+    background: #fff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid #eadfda !important;
+    border-radius: 14px !important;
+    box-shadow: 0 5px 18px rgba(40,30,25,.08) !important;
+  }
+  header.site-nav > nav.navbar.container > .d-flex {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+  }
+  header.site-nav .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+  header.site-nav .nav-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+  }
+  header.site-nav .nav-menu {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 2px 0 0 !important;
+    padding: 10px 8px 12px !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    border: 1px solid #eee5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+  }
+  header.site-nav .nav-menu.d-none { display: none !important; }
+  header.site-nav .nav-menu ul {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 2px 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  header.site-nav .nav-menu li { min-width: 0 !important; }
+  header.site-nav .nav-menu .nav-link-custom {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 9px 10px !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+  header.site-nav .nav-menu .btn-brand {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 10px 0 0 !important;
+  }
+  .hero {
+    position: relative !important;
+    z-index: 0 !important;
+    padding-top: 38px !important;
+    scroll-margin-top: 20px !important;
+  }
+}
+@media (max-width: 575.98px) {
+  header.site-nav > nav.navbar.container { width: calc(100% - 1rem) !important; }
+  .hero { padding-top: 32px !important; }
+}
