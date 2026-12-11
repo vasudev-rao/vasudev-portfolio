@@ -1,0 +1,1043 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a192f;
+  --surface: #112240;
+  --text: #e6f1ff;
+  --muted: #a8b8d0;
+  --accent: #64b5f6;
+  --line: rgba(226, 232, 240, 0.11);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(94, 234, 212, .25); color: var(--text); }
+.container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.layout { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr); gap: 64px; }
+.sidebar { position: sticky; top: 0; height: 100vh; padding: 92px 0 44px; display: flex; flex-direction: column; }
+.content { padding: 96px 0 80px; min-width: 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.04em; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(100,181,246,.60); color: var(--accent); font-size: 14px; letter-spacing: -.08em; }
+.eyebrow { color: var(--accent); font: 600 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.hero-title { margin: 22px 0 16px; font-size: clamp(38px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -.055em; font-weight: 750; }
+.hero-copy { max-width: 440px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.nav { display: grid; gap: 16px; margin-top: 54px; }
+.nav a { display: flex; align-items: center; gap: 14px; width: fit-content; color: var(--muted); font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; transition: color .2s ease; }
+.nav a span { width: 34px; height: 1px; background: #475569; transition: width .2s ease, background .2s ease; }
+.nav a:hover, .nav a:focus-visible { color: var(--accent); }
+.nav a:hover span, .nav a:focus-visible span { width: 58px; background: var(--accent); }
+.sidebar-bottom { margin-top: auto; display: flex; align-items: center; gap: 18px; color: var(--muted); }
+.sidebar-bottom a:hover { color: var(--accent); }
+.resume { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; padding: 11px 15px; border: 1px solid rgba(100,181,246,.48); color: var(--accent); font-size: 13px; font-weight: 650; width: fit-content; transition: background .2s ease; }
+.resume:hover { background: rgba(100,181,246,.09); }
+section { scroll-margin-top: 36px; margin-bottom: 104px; }
+.section-kicker { color: var(--accent); font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 16px; }
+.section-title { margin: 0 0 22px; font-size: 22px; letter-spacing: -.035em; }
+.prose { color: var(--muted); line-height: 1.8; font-size: 14px; }
+.prose p { margin: 0 0 16px; }
+.inline-link { color: var(--text); border-bottom: 1px solid rgba(100,181,246,.55); transition: color .2s ease; }
+.inline-link:hover { color: var(--accent); }
+.tech-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 20px; padding: 0; margin: 22px 0 0; list-style: none; color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.tech-list li::before { content: "▹"; color: var(--accent); margin-right: 9px; }
+.item { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 18px; padding: 18px 16px; margin: 0 -16px 10px; border: 1px solid transparent; transition: background .2s ease, border-color .2s ease; }
+.item:hover { background: rgba(20,28,60,.75); border-color: var(--line); }
+.date { color: var(--muted); font: 10px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .04em; }
+.item h3 { margin: 0 0 7px; font-size: 15px; letter-spacing: -.02em; }
+.item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.tag { color: var(--accent); background: rgba(100,181,246,.09); padding: 5px 9px; border-radius: 2px; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.project-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.project-title svg { color: var(--muted); }
+.project:hover .project-title svg { color: var(--accent); }
+.architecture { padding: 20px; border: 1px solid var(--line); background: rgba(20,28,60,.45); }
+.arch-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; align-items: center; }
+.arch-node { min-height: 74px; display: grid; place-items: center; text-align: center; padding: 10px 6px; border: 1px solid rgba(100,181,246,.32); color: var(--text); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.arch-node small { color: var(--muted); display: block; margin-top: 5px; font-size: 9px; }
+.arch-caption { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 14px; }
+.skill-group { padding: 15px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 150px 1fr; gap: 16px; }
+.skill-group strong { color: var(--text); font-size: 13px; }
+.skill-group span { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.contact-box { border: 1px solid var(--line); padding: 22px; background: rgba(20,28,60,.45); }
+.contact-box a { color: var(--accent); }
+.mobile-brand { display: none; }
+@media (max-width: 850px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .sidebar { position: relative; height: auto; min-height: 0; padding: 38px 0 24px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 28px; }
+  .nav a span { display: none; }
+  .sidebar-bottom { margin-top: 26px; }
+  .content { padding: 54px 0 60px; }
+  section { margin-bottom: 76px; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100% - 36px, 1120px); }
+  .hero-title { font-size: 40px; }
+  .item { grid-template-columns: 1fr; gap: 6px; padding: 16px 12px; margin-left: -12px; margin-right: -12px; }
+  .tech-list { grid-template-columns: 1fr; }
+  .skill-group { grid-template-columns: 1fr; gap: 5px; }
+  .arch-row { grid-template-columns: repeat(2,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+/* Subtle pointer-following light and page scroll indicator */
+:root {
+  --pointer-x: -1000px;
+  --pointer-y: -1000px;
+  --scroll-progress: 0;
+}
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--pointer-x) var(--pointer-y),
+    rgba(96, 165, 250, 0.13),
+    transparent 68%
+  );
+  opacity: 1;
+}
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress));
+  transform-origin: left center;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(96, 165, 250, .55);
+}
+.layout { position: relative; z-index: 1; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight { display: none; }
+}
+
+
+/* Reference-inspired blue cursor glow and crisp white content typography */
+:root {
+  --pointer-glow: rgba(96, 165, 250, 0.15);
+}
+.cursor-spotlight {
+  background: radial-gradient(
+    560px circle at var(--pointer-x) var(--pointer-y),
+    var(--pointer-glow),
+    transparent 68%
+  );
+}
+.section-title, .item h3, .skill-group strong {
+  color: #e6f1ff;
+}
+.prose, .item p, .skill-group span {
+  color: #c7d5e8;
+}
+
+
+/* Reference-inspired compact identity column */
+.sidebar {
+  padding-top: 46px;
+  padding-bottom: 28px;
+}
+.sidebar-intro {
+  max-width: 390px;
+}
+.sidebar-name {
+  display: block;
+  color: #e6f1ff;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 760;
+  transition: color .2s ease;
+}
+.sidebar-name:hover {
+  color: #ffffff;
+}
+.sidebar-role {
+  margin: 12px 0 18px;
+  color: #e6f1ff;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 550;
+  letter-spacing: -.025em;
+}
+.sidebar-intro .hero-copy {
+  max-width: 340px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.reference-nav {
+  margin-top: 76px;
+  gap: 22px;
+}
+.reference-nav a {
+  color: #64748b;
+  font-size: 12px;
+  letter-spacing: .10em;
+  gap: 16px;
+  text-transform: uppercase;
+}
+.reference-nav a span {
+  width: 32px;
+  background: #475569;
+}
+.reference-nav a:hover,
+.reference-nav a:focus-visible {
+  color: #e6f1ff;
+}
+.reference-nav a:hover span,
+.reference-nav a:focus-visible span {
+  width: 64px;
+  background: #bfdbfe;
+}
+.reference-socials {
+  gap: 20px;
+  color: #94a3b8;
+}
+.reference-socials a:hover {
+  color: #bfdbfe;
+}
+@media (max-width: 850px) {
+  .sidebar {
+    padding-top: 38px;
+  }
+  .reference-nav {
+    margin-top: 38px;
+    gap: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .sidebar-name {
+    font-size: 40px;
+  }
+  .sidebar-role {
+    font-size: 18px;
+  }
+}
+
+
+/* Brittany Chiang-inspired ambient blue shadow */
+body {
+  background-color: #171d2f;
+  background-image:
+    radial-gradient(
+      ellipse 58% 68% at 58% 54%,
+      rgba(38, 65, 119, 0.30) 0%,
+      rgba(31, 53, 98, 0.17) 42%,
+      rgba(23, 29, 47, 0) 78%
+    );
+  background-attachment: fixed;
+}
+.cursor-spotlight {
+  background: radial-gradient(
+    540px circle at var(--pointer-x) var(--pointer-y),
+    rgba(91, 145, 220, 0.12) 0%,
+    rgba(66, 111, 185, 0.065) 38%,
+    transparent 72%
+  );
+}
+
+
+
+/* Keep project rows clean: no filled navy hover panel or rectangular outline */
+.item.project:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.item.project:focus-visible {
+  outline: 1px solid rgba(147, 197, 253, 0.55);
+  outline-offset: 4px;
+  background: transparent;
+}
+.item.project:hover .project-title h3 {
+  color: #ffffff;
+}
+
+
+
+/* Ambient blue halo tuned to the reference screenshot */
+body {
+  background: #171d2f !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 48% 58% at 47% 48%,
+      rgba(42, 76, 145, 0.34) 0%,
+      rgba(35, 63, 121, 0.22) 34%,
+      rgba(29, 49, 91, 0.10) 58%,
+      transparent 82%
+    );
+}
+.cursor-spotlight {
+  z-index: 2;
+  background: radial-gradient(
+    500px circle at var(--pointer-x) var(--pointer-y),
+    rgba(106, 159, 239, 0.10) 0%,
+    rgba(78, 130, 211, 0.055) 40%,
+    transparent 72%
+  );
+}
+.layout {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Actual pointer-following blue spotlight (not just a static page glow) */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 1;
+  background: radial-gradient(
+    360px circle at var(--pointer-x) var(--pointer-y),
+    rgba(83, 140, 230, 0.22) 0%,
+    rgba(64, 116, 204, 0.14) 28%,
+    rgba(48, 91, 166, 0.07) 48%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 160ms ease;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight {
+    display: none;
+  }
+}
+
+
+/* User-selected final background colour */
+html,
+body {
+  background-color: #0F172A !important;
+}
+body {
+  background-image: none;
+}
+body::before {
+  /* Keep the ambient blue lighting subtle over the selected navy background. */
+  background:
+    radial-gradient(
+      ellipse 48% 58% at 47% 48%,
+      rgba(42, 76, 145, 0.22) 0%,
+      rgba(35, 63, 121, 0.13) 34%,
+      rgba(29, 49, 91, 0.06) 58%,
+      transparent 82%
+    );
+}
+
+
+/* Final palette specification from the supplied color breakdown */
+html,
+body {
+  background: #0F172A !important; /* Deep Slate Navy / slate-900 */
+  background-image: none !important;
+}
+
+/* Cursor spotlight: #1D4ED8 at approximately 15% opacity */
+body::before {
+  display: none !important;
+}
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 1;
+  background: radial-gradient(
+    560px circle at var(--pointer-x) var(--pointer-y),
+    rgba(29, 78, 216, 0.15) 0%,
+    rgba(29, 78, 216, 0.075) 38%,
+    transparent 72%
+  ) !important;
+  mix-blend-mode: screen;
+}
+
+/* Project card hover surface: #1E293B at approximately 50% opacity */
+.item.project {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.item.project:hover {
+  background: rgba(30, 41, 59, 0.5) !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+.item.project:focus-visible {
+  background: rgba(30, 41, 59, 0.5) !important;
+  outline: 1px solid rgba(96, 165, 250, 0.55);
+  outline-offset: 3px;
+}
+
+
+/* Contact section: editorial text layout without an enclosing card */
+.contact-box,
+.contact-content {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+.contact-content {
+  max-width: 560px;
+}
+.contact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 18px;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 13px;
+  transition: color 160ms ease;
+}
+.contact-links a:hover {
+  color: #60a5fa;
+}
+
+
+/* Glass-like highlight for the currently hovered/focused project row */
+.item.project:hover,
+.item.project:focus-visible {
+  background: rgba(30, 41, 59, 0.28) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 8px 28px rgba(2, 6, 23, 0.12) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.item.project {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    backdrop-filter 180ms ease;
+}
+
+
+/* Wordmark and About section: editorial treatment inspired by the reference */
+.sidebar-name {
+  font-size: clamp(38px, 4.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+  text-transform: none;
+  white-space: nowrap;
+}
+.about-section {
+  padding-top: 0;
+}
+.about-section > .prose {
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+@media (max-width: 560px) {
+  .sidebar-name {
+    font-size: 40px;
+  }
+}
+
+
+/* Sidebar identity and section navigation aligned to the reference proportions */
+.sidebar-name {
+  font-size: 48px !important;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+  text-transform: none;
+  white-space: nowrap;
+}
+.reference-nav a.active {
+  color: #e2e8f0;
+}
+.reference-nav a.active span {
+  width: 64px;
+  background: #cbd5e1;
+}
+@media (max-width: 560px) {
+  .sidebar-name {
+    font-size: 40px !important;
+  }
+}
+
+
+/* Exact cursor spotlight requested: royal blue, 15% center opacity, 600px radius */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  background: radial-gradient(
+    600px circle at var(--pointer-x) var(--pointer-y),
+    rgba(29, 78, 216, 0.15) 0%,
+    rgba(29, 78, 216, 0) 100%
+  ) !important;
+  mix-blend-mode: normal !important;
+  transition: none;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-progress {
+  z-index: 100;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight {
+    display: none;
+  }
+}
+
+
+/* Plain résumé link below Experience, without a button or card outline */
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 0 0 128px;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+.resume-link:hover,
+.resume-link:focus-visible { color: #60a5fa; }
+.resume-link:focus-visible { outline: 2px solid #60a5fa; outline-offset: 5px; }
+@media (max-width: 560px) {
+  .resume-link { margin-left: 0; }
+}
+
+/* Slightly lower, more restrained wordmark sizing */
+.sidebar {
+  padding-top: 58px;
+}
+.sidebar-name {
+  font-size: clamp(36px, 3.5vw, 42px) !important;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 850px) {
+  .sidebar { padding-top: 42px; }
+}
+@media (max-width: 560px) {
+  .sidebar-name { font-size: 36px !important; }
+}
+
+/* V22: preserve the wordmark lettering; tighten only its vertical footprint. */
+.sidebar {
+  padding-top: 52px;
+}
+.sidebar-name {
+  font-size: 48px !important;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.sidebar-role {
+  margin-top: 8px;
+}
+@media (max-width: 850px) {
+  .sidebar { padding-top: 42px; }
+}
+@media (max-width: 560px) {
+  .sidebar-name { font-size: 40px !important; }
+}
+
+/* V25 heading palette: soft white primary headings and warm cream highlights */
+:root {
+  --text: #E2E8F0;
+  --heading: #E2E8F0;
+  --heading-highlight: #FFE8C4;
+}
+.sidebar-name,
+.sidebar-role,
+.section-title,
+.item h3,
+.project-title h3,
+.skill-group strong {
+  color: var(--heading);
+}
+/* Keep the role title in the original rose accent while other highlights stay cream. */
+.sidebar-role {
+  color: #CB7087;
+}
+.section-kicker,
+.eyebrow {
+  color: var(--heading-highlight);
+}
+.reference-nav a.active {
+  color: var(--heading-highlight);
+}
+.reference-nav a.active span {
+  background: var(--heading-highlight);
+}
+
+/* V25: replace remaining interface blue accents with the requested warm cream.
+   The royal-blue pointer spotlight is intentionally preserved. */
+:root {
+  --accent: #FFE8C4;
+  --heading-highlight: #FFE8C4;
+  --rose-soft: rgba(255, 232, 196, 0.14);
+  --rose-border: rgba(255, 232, 196, 0.42);
+}
+
+/* Brand mark, section labels, links and navigation accents */
+.brand-mark {
+  color: var(--heading-highlight);
+  border-color: var(--rose-border);
+}
+.eyebrow,
+.section-kicker,
+.reference-nav a.active,
+.nav a:hover,
+.nav a:focus-visible,
+.nav a:hover span,
+.nav a:focus-visible span,
+.sidebar-bottom a:hover,
+.inline-link:hover,
+.contact-box a,
+.contact-links a:hover,
+.resume,
+.resume:hover,
+.resume-link:hover,
+.resume-link:focus-visible {
+  color: var(--heading-highlight);
+}
+.reference-nav a.active span,
+.reference-nav a:hover span,
+.reference-nav a:focus-visible span {
+  background: var(--heading-highlight);
+}
+
+/* Small project/technology chips and inline technology markers */
+.tag {
+  color: var(--heading-highlight);
+  background: var(--rose-soft);
+}
+.tech-list li::before {
+  color: var(--heading-highlight);
+}
+.inline-link {
+  border-bottom-color: var(--rose-border);
+}
+.project:hover .project-title svg,
+.project:focus-visible .project-title svg {
+  color: var(--heading-highlight);
+}
+
+/* Interactive outlines and focus indicators */
+.resume {
+  border-color: var(--rose-border);
+}
+.resume:hover {
+  background: var(--rose-soft);
+}
+.resume-link:focus-visible {
+  outline-color: var(--heading-highlight);
+}
+.item.project:focus-visible {
+  outline-color: var(--rose-border);
+}
+.scroll-progress {
+  background: var(--heading-highlight);
+  box-shadow: 0 0 12px rgba(255, 232, 196, 0.38);
+}
+::selection {
+  background: rgba(255, 232, 196, 0.30);
+  color: var(--text);
+}
+
+
+/* V27: use rose for every numbered section label (01–05). */
+.section-kicker {
+  color: #CB7087 !important;
+}
+
+/* V28: one consistent rose accent for every UI highlight. Keep the royal-blue
+   cursor spotlight separate, as explicitly specified for the background effect. */
+:root {
+  --bg: #0F172A;
+  --accent: #CB7087;
+  --heading: #E2E8F0;
+  --heading-highlight: #CB7087;
+  --rose-soft: rgba(203, 112, 135, 0.14);
+  --rose-border: rgba(203, 112, 135, 0.44);
+}
+
+html,
+body {
+  background-color: #0F172A !important;
+}
+
+/* Primary headings stay soft white; highlighted role and section labels are rose. */
+.sidebar-name,
+.section-title,
+.item h3,
+.project-title h3,
+.skill-group strong {
+  color: #E2E8F0;
+}
+.sidebar-role,
+.eyebrow,
+.section-kicker {
+  color: #CB7087 !important;
+}
+
+/* Navigation, identity mark, links, résumé and social interaction states. */
+.brand-mark {
+  color: #CB7087;
+  border-color: var(--rose-border);
+}
+.reference-nav a.active,
+.nav a:hover,
+.nav a:focus-visible,
+.sidebar-bottom a:hover,
+.inline-link:hover,
+.contact-box a,
+.contact-content a,
+.contact-links a:hover,
+.resume,
+.resume:hover,
+.resume-link:hover,
+.resume-link:focus-visible,
+.project:hover .project-title svg,
+.project:focus-visible .project-title svg {
+  color: #CB7087 !important;
+}
+.reference-nav a.active span,
+.reference-nav a:hover span,
+.reference-nav a:focus-visible span,
+.nav a:hover span,
+.nav a:focus-visible span {
+  background: #CB7087 !important;
+}
+.resume,
+.resume-link:focus-visible {
+  border-color: var(--rose-border);
+  outline-color: var(--rose-border);
+}
+.resume:hover {
+  background: var(--rose-soft);
+}
+.inline-link {
+  border-bottom-color: var(--rose-border);
+}
+
+/* All technology and project tags use the same rose accent. */
+.tag {
+  color: #CB7087 !important;
+  background: var(--rose-soft) !important;
+}
+.tech-list li::before {
+  color: #CB7087 !important;
+}
+
+/* Keep the glass hover treatment, with a restrained rose edge. */
+.item.project:hover,
+.item.project:focus-visible {
+  background: rgba(30, 41, 59, 0.28) !important;
+  border-color: rgba(203, 112, 135, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 8px 28px rgba(2, 6, 23, 0.12) !important;
+}
+.item.project:focus-visible {
+  outline-color: var(--rose-border);
+}
+
+.scroll-progress {
+  background: #CB7087 !important;
+  box-shadow: 0 0 12px rgba(203, 112, 135, 0.38) !important;
+}
+::selection {
+  background: rgba(203, 112, 135, 0.30);
+  color: #E2E8F0;
+}
+
+
+/* V28 icon update: use the same rose accent for every interface icon. */
+svg,
+svg.lucide,
+.reference-socials svg,
+.resume-link svg,
+.project svg,
+.contact-links svg,
+.item h3 svg {
+  color: #CB7087 !important;
+  stroke: currentColor;
+}
+
+
+/* V35 — premium finish, accessibility and responsive polish */
+:root {
+  color-scheme: dark;
+  scroll-padding-top: 28px;
+}
+html { scroll-behavior: smooth; }
+body {
+  color: #E2E8F0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: rgba(203,112,135,.34); color: #fff; }
+a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:focus-visible {
+  outline: 2px solid #CB7087;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+.sidebar {
+  scrollbar-width: thin;
+}
+.sidebar-name {
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.sidebar-role {
+  font-size: clamp(17px, 1.5vw, 20px);
+  letter-spacing: -.025em;
+}
+.section-title {
+  letter-spacing: -.04em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.section-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.prose {
+  max-width: 66ch;
+  line-height: 1.9;
+}
+.reference-socials {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.reference-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 28px;
+  color: #CB7087;
+  transition: color .18s ease, transform .18s ease;
+}
+.reference-socials a:hover {
+  color: #F0A0B3;
+  transform: translateY(-2px);
+}
+.item.project {
+  border-radius: 8px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.tag {
+  border: 1px solid rgba(203,112,135,.12);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+.contact-content > p a {
+  text-underline-offset: 5px;
+}
+footer {
+  border-top: 1px solid rgba(148,163,184,.12);
+  padding-top: 22px;
+  margin-top: 70px;
+}
+@media (max-width: 850px) {
+  .sidebar { padding-bottom: 18px; }
+  .reference-socials { margin-top: 22px; }
+}
+@media (max-width: 560px) {
+  .sidebar-name { white-space: normal; }
+  .content { padding-top: 36px; }
+  section { scroll-margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* V39 contrast refinement — preserve the navy/rose identity and layout. */
+:root {
+  --body-copy: #C7D2E2;
+  --secondary-copy: #A8B5C8;
+  --rose-readable: #E39AAF;
+}
+
+/* Main paragraphs and descriptive copy: brighter, without becoming pure white. */
+.prose,
+.about-section > .prose,
+.hero-copy,
+.item p,
+.skill-group span,
+.arch-caption,
+.contact-content > p {
+  color: var(--body-copy) !important;
+}
+
+/* Secondary information remains visually quieter but is easier to read. */
+.date,
+.reference-nav a,
+.nav a,
+.sidebar-bottom,
+.contact-links a,
+.project-title svg,
+.arch-node small {
+  color: var(--secondary-copy) !important;
+}
+
+/* Keep the same rose hue while increasing the brightness of small accent text. */
+.sidebar-role,
+.eyebrow,
+.section-kicker,
+.reference-nav a.active,
+.nav a:hover,
+.nav a:focus-visible,
+.inline-link:hover,
+.contact-content a,
+.contact-links a:hover,
+.resume,
+.resume:hover,
+.tag,
+.tech-list li::before {
+  color: var(--rose-readable) !important;
+}
+
+/* Improve the visibility of navigation rules and technology-chip boundaries. */
+.reference-nav a span,
+.nav a span {
+  background: rgba(168, 181, 200, 0.62);
+}
+.reference-nav a.active span,
+.reference-nav a:hover span,
+.reference-nav a:focus-visible span,
+.nav a:hover span,
+.nav a:focus-visible span {
+  background: var(--rose-readable) !important;
+}
+.tag {
+  background: rgba(203, 112, 135, 0.17) !important;
+  border-color: rgba(227, 154, 175, 0.24) !important;
+}
+.inline-link {
+  color: #DCE5F0;
+  border-bottom-color: rgba(227, 154, 175, 0.62);
+}
+.resume {
+  border-color: rgba(227, 154, 175, 0.62);
+}
+.contact-links a {
+  color: var(--secondary-copy);
+}
+
+/* Clear keyboard focus against the dark background. */
+a:focus-visible,
+.item.project:focus-visible {
+  outline-color: var(--rose-readable) !important;
+}
+
+
+/* v41 — fonts, small-text legibility, skip link */
+:root {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.date, .tag, .section-kicker, .reference-nav a, .tech-list li {
+  font-family: var(--font-mono);
+}
+.date { font-size: 11px; }
+.tag { font-size: 11.5px; }
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  padding: 10px 14px; background: #E39AAF; color: #0F172A;
+  font-weight: 650; border-radius: 4px; transition: top .15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+
+/* Social profile buttons: compact, accessible outline links in the rose brand accent. */
+.reference-socials {
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 300px;
+}
+.reference-socials a {
+  width: 28px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.reference-socials a:focus-visible {
+  outline: 2px solid #CB7087;
+  outline-offset: 3px;
+}
+.devto-mark {
+  font: 800 11px/1 Inter, sans-serif;
+  letter-spacing: -0.06em;
+}
+
+
+/* Final accessibility and brand-contrast refinements */
+:root {
+  --accent: #CB7087;
+  --muted: #CBD5E1;
+}
+.nav a { color: #B8C4D6; }
+.reference-nav a { color: #AEBBD0; }
+.reference-nav a.active,
+.reference-nav a:hover,
+.reference-nav a:focus-visible { color: #F1F5F9; }
+.reference-nav a.active span,
+.reference-nav a:hover span,
+.reference-nav a:focus-visible span { background: #CB7087; }
+.resume { border-color: rgba(203, 112, 135, .62); color: #E89AAF; }
+.resume:hover { background: rgba(203, 112, 135, .10); }
+.section-kicker, .eyebrow, .tag, .tech-list li::before { color: #E49AAF; }
+.inline-link { border-bottom-color: rgba(203, 112, 135, .62); }
+.inline-link:hover, .contact-links a:hover, .sidebar-bottom a:hover { color: #E89AAF; }
+.tag { background: rgba(203, 112, 135, .10); }
+.sidebar-bottom a { display: inline-flex; align-items: center; min-width: 24px; min-height: 28px; }
+a:focus-visible, button:focus-visible { outline: 2px solid #E89AAF; outline-offset: 4px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
