@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+<<<<<<< HEAD
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -27,4 +28,7 @@ const nextConfig = {
     ];
   }
 };
+=======
+const nextConfig = { reactStrictMode: true };
+>>>>>>> 6edfaa59647d4e4a8276285e5fbdd67a2e5e39df
 export default nextConfig;

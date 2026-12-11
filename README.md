@@ -20,7 +20,11 @@ Open http://localhost:3000.
 
 ```bash
 npm run lint
+<<<<<<< HEAD
 npm run typecheck
+=======
+npx tsc --noEmit
+>>>>>>> 6edfaa59647d4e4a8276285e5fbdd67a2e5e39df
 npm run build
 npm run start
 ```
@@ -49,6 +53,7 @@ No environment variables are required by this starter.
 - Semantic page sections, navigation labels and accessible link names
 - Custom SVG site icon
 
+<<<<<<< HEAD
 ## Where to edit content
 
 - `src/lib/site.ts` — name, email, GitHub, LinkedIn, Medium, DEV Community, Hashnode and site URL (single source of truth)
@@ -64,6 +69,16 @@ No environment variables are required by this starter.
 - Add real project outcomes and metrics only when you can substantiate them.
 - In Vercel: add `vasudevarao.com` and `www.vasudevarao.com`; `www` is canonical and the apex redirects to it (also enforced in `next.config.mjs`).
 - Vercel Analytics and Speed Insights are included; enable them in the project dashboard.
+=======
+## Before publishing
+
+- Confirm the email address and GitHub URL in `src/app/page.tsx`.
+- WhatsApp currently opens WhatsApp with a prefilled message but no fixed recipient. Add your international-format phone number to the `wa.me` URL if you want direct chat.
+- Replace the project links that currently point to the GitHub profile with each project's actual repository URL.
+- Replace the Experience placeholder with verified employment history and achievements.
+- Confirm that `public/resume.pdf` is the latest résumé.
+- Add real project outcomes and metrics only when you can substantiate them.
+>>>>>>> 6edfaa59647d4e4a8276285e5fbdd67a2e5e39df
 
 ## Notes
 
