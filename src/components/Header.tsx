@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid || open ? "bg-ink/85 backdrop-blur-sm" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:px-12 lg:px-20">
-        <a href="#home" className="shrink-0 text-sm font-medium tracking-wider2 text-white">VASUDEVRAO</a>
+        <a href="#home" className="shrink-0 text-sm font-medium tracking-wider2 text-white">VASUDEVARAO</a>
         <div className="flex items-center gap-8">
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
             {navItems.filter((n) => n.id !== "home").map((n) => (
