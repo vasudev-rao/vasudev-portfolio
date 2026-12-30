@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; background: #050505; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+body { @apply bg-ink font-sans text-paper antialiased; overflow-x: clip; }
+::selection { background: #0066ff; color: #fff; }
+:focus-visible { outline: 2px solid #0066ff; outline-offset: 3px; }
+.prose-dark { @apply text-white/85; }
+.prose-dark h2 { @apply mt-12 text-2xl font-light text-white; }
+.prose-dark h3 { @apply mt-8 text-xl font-medium text-white; }
+.prose-dark p { @apply mt-5 text-lg leading-relaxed; }
+.prose-dark ul { @apply mt-5 list-disc space-y-2 pl-6; }
+.prose-dark ol { @apply mt-5 list-decimal space-y-2 pl-6; }
+.prose-dark a { @apply underline decoration-grid underline-offset-4 hover:text-signal-soft; }
+.prose-dark code { @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em]; }
+.prose-dark pre { @apply mt-6 overflow-x-auto border border-grid bg-black p-4 text-sm leading-relaxed; }
+.prose-dark pre code { @apply bg-transparent p-0; }
+.prose-dark blockquote { @apply mt-6 border-l-2 border-signal pl-5 text-white/80; }
+.prose-dark table { @apply mt-6 w-full text-left text-sm; }
+.prose-dark th, .prose-dark td { @apply border-b border-grid py-2 pr-4; }

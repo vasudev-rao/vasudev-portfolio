@@ -1,0 +1,21 @@
+name: ci
+on: { push: { branches: [main] }, pull_request: {} }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # Reserved test-only address: exercise the email UI without exposing a real address.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_CONTACT_EMAIL: ci@example.invalid
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          NEXT_PUBLIC_CONTACT_EMAIL: ci@example.invalid
