@@ -1,0 +1,44 @@
+---
+title: "An append-only ledger in PostgreSQL: let the database refuse bad entries"
+description: "Double-entry invariants enforced with constraints and a deferred trigger, instead of hoping every application behaves."
+date: 2026-12-30
+category: Production Engineering
+tags: [postgresql, ledger, data-integrity]
+---
+
+A ledger's value is that it can be trusted. If correctness depends on every writer being bug-free, you do not have a ledger, you have a convention. I am building a synthetic payments platform and moved the key invariants into PostgreSQL itself.
+
+## Money is an integer
+
+Amounts are stored as `bigint` minor units (cents, paise). There is no floating point in the path, and a domain type rejects negative amounts:
+
+```sql
+CREATE DOMAIN minor_amount AS bigint CHECK (VALUE >= 0);
+```
+
+Each journal line is one-sided: a `CHECK ((debit_minor > 0) <> (credit_minor > 0))` rejects a line that is both or neither.
+
+## Balance is checked at commit
+
+A multi-line entry cannot be balanced after each insert, only once all its lines are in. A **deferred constraint trigger** runs at `COMMIT`:
+
+```sql
+CREATE CONSTRAINT TRIGGER journal_entry_balanced
+  AFTER INSERT ON journal_entries
+  DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW EXECUTE FUNCTION journal_check_balanced();
+```
+
+The function sums debits and credits for the entry per currency and raises an exception if they differ, so the whole transaction fails.
+
+## Corrections are new entries
+
+Updating or deleting history destroys the audit trail. Row triggers reject `UPDATE` and `DELETE`, and a statement trigger rejects `TRUNCATE`. To fix a mistake you post a reversal entry. Note the honest limit: a superuser can drop the trigger, so this is a guard against bugs and accidents, and audit logging and access control are still needed for malicious actors.
+
+## Test that the guard actually guards
+
+Each rule has a test that tries to break it against a real PostgreSQL. To confirm those tests are not vacuous, I also turned the balance check into a no-op and confirmed the test failed. A guard you have never seen fail is a guess.
+
+## Bulk loads
+
+A row-level deferred trigger is slow for millions of rows. The loader disables it during `COPY`, runs the same check as one set-based query, and commits only if the result is clean, all inside one transaction.

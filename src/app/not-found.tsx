@@ -2,12 +2,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="container" style={{ padding: "18vh 0", minHeight: "100vh" }}>
-      <div className="section-kicker">404</div>
-      <h1 className="section-title">This page doesn&apos;t exist.</h1>
-      <p className="prose">
-        <Link className="inline-link" href="/">Go back to the portfolio</Link>
-      </p>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
+      <p className="font-mono text-xs uppercase tracking-wider2 text-signal-soft">404</p>
+      <h1 className="text-3xl font-light">This node is not on the grid.</h1>
+      <Link href="/" className="border border-white/60 px-6 py-3 text-sm uppercase tracking-wider2 hover:border-signal hover:text-signal-soft">Back to home</Link>
     </main>
   );
 }

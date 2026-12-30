@@ -1,62 +1,31 @@
-# VASUDEVRAO — Data Engineering Portfolio
+# VASUDEVRAO — 3D Data Engineering Portfolio
 
-A responsive personal portfolio built with Next.js App Router, React, TypeScript and CSS. The visual system uses a Fedora-inspired charcoal palette, Fedora-blue interaction accents, Red Hat Display headings and Open Sans body typography.
+Next.js 15 (App Router) · TypeScript (strict) · Tailwind CSS · React Three Fiber / Three.js · Framer Motion · MDX blog.
 
-## Requirements
-
-- Node.js 24 (see `.nvmrc` and `package.json`)
-- npm
-
-## Run locally
-
+## Run
 ```bash
-npm ci
-npm run dev
+npm install
+cp .env.example .env.local      # fill in the channels you want shown
+npm run dev                      # http://localhost:3000
+npm run build && npm start       # production
+npm run typecheck && npm run lint && npm test
+PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e   # omit the variable if `npx playwright install chromium` was run
 ```
 
-Open http://localhost:3000.
+## What is configured, and what is deliberately not shown
+The site never ships invented facts or links. Optional items render only when real:
 
-## Verify before deployment
+| Item | How to enable |
+|---|---|
+| Email, GitHub, LinkedIn, contact link | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_GITHUB_URL`, `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_CONTACT_URL` |
+| Download Resume button | put `public/resume.pdf` in place (button appears automatically) |
+| Employment timeline | add entries to `employment` in `src/lib/content.ts` |
+| Project repository / live demo links | set `repo` / `demo` on a project in `src/lib/content.ts` |
+| Blog posts | add `.mdx` files to `src/content/blog/` with `title`, `description`, `date`, `category`, `tags` front matter |
 
-```bash
-npm run lint
-npm run typecheck
-npm run build
-npm run start
-```
+All factual claims live in `src/lib/content.ts` and are covered by tests.
 
-## Deploy to Vercel
+## Structure
+`src/components/hero` 3D scene and hero · `src/components/viz` pipeline, cluster-failover and AI network · `src/components/sections` page sections · `src/lib` content, scene layout, cluster model, blog loader · `tests/unit` Vitest · `tests/e2e` Playwright.
 
-1. Push this project to GitHub.
-2. Import the repository in Vercel.
-3. Keep the framework preset as **Next.js** and the root directory as `./`.
-4. Use `npm run build`; leave the output directory at its default.
-5. Add `www.vasudevarao.com` and `vasudevarao.com` under Project Settings → Domains.
-6. Follow the DNS instructions shown by Vercel.
-
-## Content structure
-
-- `src/lib/site.ts` — name, role, email, website and social profile URLs.
-- `src/data/projects.ts` — project descriptions, scope labels, engineering focus and technologies.
-- `src/data/experience.ts` — verified employment history. The Experience section remains hidden until real roles are added.
-- `src/data/skills.ts` — skills and headline technologies.
-- `public/resume.pdf` — résumé PDF.
-
-## Publishing checklist
-
-- Add a dedicated GitHub repository URL to each project when that repository is public and ready.
-- Add verified employment history; do not publish placeholder companies, dates or job titles.
-- Replace project concepts and blueprints with implemented work as each repository becomes available.
-- Add architecture diagrams, setup instructions, tests and screenshots to each project README.
-- Publish performance metrics only when measured and reproducible.
-- Confirm the résumé PDF is current and that all contact/social links work.
-
-Project cards are deliberately labelled as concepts, blueprints or analytics work to avoid implying that every item is a completed production deployment. No employment history, project metrics, testimonials or certifications have been invented.
-
-## Included platform features
-
-- Next.js metadata, canonical URL, Open Graph and Twitter metadata
-- Sitemap, robots file and Person structured data
-- Accessible section navigation and responsive layout
-- Vercel Analytics and Speed Insights integrations
-- GitHub Actions workflow for lint, typecheck and production build
+See `docs/DEPLOYMENT.md` and `docs/TEST_REPORT.md`.

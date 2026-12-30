@@ -1,7 +1,9 @@
-node_modules
-.next
-out
-.vercel
-*.tsbuildinfo
+node_modules/
+.next/
+out/
 .env*.local
-.DS_Store
+.env
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
